@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>みんなのWebサイト屋さん — NATSUKO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff8f2;
+      --card:#fff;
+      --accent:#ff9f7a;
+      --muted:#6b6b6b;
+      --radius:16px;
+      --maxw:900px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Nunito', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#fff);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 20px;
+      display:flex;justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--maxw)}
+    header{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:24px
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffd0b8);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,0.08)
+    }
+    h1{font-size:20px;margin:0}
+    .sub{color:var(--muted);font-size:14px}
+
+    main{display:grid;grid-template-columns:1fr;gap:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 6px 20px rgba(19,16,16,0.04)}
+    .intro p{margin:8px 0 0;line-height:1.8;color:#333}
+
+    .skills ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+    .skills li{padding:10px;border-radius:10px;background:linear-gradient(90deg,#fff,#fffaf6);border:1px solid rgba(0,0,0,0.03)}
+
+    .cta{display:flex;gap:12px;align-items:center;margin-top:12px}
+    .btn{
+      background:var(--accent);border:none;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(255,159,122,0.12);
+    }
+    .btn.secondary{background:transparent;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media(min-width:760px){
+      main{grid-template-columns:2fr 1fr}
+      h1{font-size:22px}
+    }
+
+    /* small decorative */
+    .heart{display:inline-block;margin-left:6px;color:#ff6b4a}
+
+    /* contact modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);visibility:hidden;opacity:0;transition:opacity .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal .dialog{background:var(--card);padding:18px;border-radius:12px;max-width:520px;width:92%}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid #e7e7e7;font-size:14px}
+    textarea{min-height:100px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">N</div>
+        <div>
+          <h1>✨ みんなのWebサイト屋さん ✨</h1>
+          <div class="sub">やさしさを大切にしたWeb制作 — NATSUKO</div>
+        </div>
+      </div>
+      <nav aria-label="primary">
+        <button class="btn" id="contactBtn">お問い合わせ</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card intro">
+        <h2>👩‍💻 自己紹介</h2>
+        <p>こんにちは、<strong>NATSUKO</strong> と申します。私は、Webサイトを訪れてくださるすべての方に、やさしい気持ちや安心感をお届けできるようなサイトづくりを心掛けております。特に、初めてインターネットに触れるお子さまにも親しみを持ってご覧いただけるよう、明るさや楽しさを大切にしながら、直感的に理解しやすいデザインを意識しております。Webサイトが「見る人にとって心地よい場所」になることを目指し、細部まで丁寧な制作を行っております。</p>
+
+        <div class="cta">
+          <button class="btn" id="learnMore">詳しく見る</button>
+          <button class="btn secondary" id="contactBtn2">ご相談はこちら</button>
+        </div>
+      </section>
+
+      <aside class="card skills" aria-labelledby="skillsTitle">
+        <h3 id="skillsTitle">🎨 スキル</h3>
+        <ul>
+          <li>こどもにも分かりやすい情報設計</li>
+          <li>楽しさやワクワク感を自然に感じられるデザイン制作</li>
+          <li>心がほっとする、あたたかみのあるWebサイト構築</li>
+        </ul>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:14px">年齢や理解度に寄り添った表現と、目的に迷わずたどり着ける導線設計に力を入れております。</div>
+      </aside>
+
+      <section class="card" style="grid-column:1 / -1">
+        <h3>💬 みなさまに伝えたいこと</h3>
+        <p>私が大切にしている思いは、<strong>「Webサイトを通して真心をお届けすること」</strong>です。情報を伝えるだけではなく、訪れてくださった方がひとときでも心地よさと温かい時間を感じていただけるよう、デザイン・文章・レイアウトの全てに気持ちを込めて制作しております。また、「また訪れたい」と思っていただけるサイトづくりを目指し、日々技術と感性の向上に努めております。これからも、多くの方に小さな喜びや発見を届けられるWeb制作を続けていきたいと考えております。</p>
+
+        <p>皆さまの思いを直接伺い、その想いをWebの世界で形にできることは、私にとって大きな喜びです。どうぞお気軽にお声がけください。<strong class="heart">ぜひお会いできるのを、心よりお待ちしています。</strong></p>
+
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button class="btn" id="contactBtn3">お会いするご相談</button>
+          <a href="#" class="btn secondary" id="portfolioLink">ポートフォリオへ</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <strong>NATSUKO</strong> — みんなのWebサイト屋さん</div>
+    </footer>
+  </div>
+
+  <!-- modal -->
+  <div class="modal" id="modal">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h4 id="modalTitle">お問い合わせ</h4>
+      <p style="color:var(--muted);margin-top:6px">まずはお気軽にご連絡ください。お会いするご希望も承ります。</p>
+      <form id="contactForm">
+        <div class="field">
+          <label>お名前（任意）
+            <input type="text" name="name" placeholder="例：山田 太郎">
+          </label>
+        </div>
+        <div class="field">
+          <label>お問い合わせ内容
+            <textarea name="message" required placeholder="ご要望やご相談内容をお聞かせください。"></textarea>
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button type="button" class="btn secondary" id="closeModal">キャンセル</button>
+          <button type="submit" class="btn">送信する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // modal open/close
+    const modal = document.getElementById('modal');
+    function openModal(){ modal.classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeModal(){ modal.classList.remove('open'); document.body.style.overflow='auto'; }
+    document.getElementById('contactBtn').addEventListener('click', openModal);
+    document.getElementById('contactBtn2').addEventListener('click', openModal);
+    document.getElementById('contactBtn3').addEventListener('click', openModal);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closeModal(); });
+
+    // simple form handling (demo)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(e.target);
+      // in a real site you'd POST to a server. here we just show a thank-you state
+      closeModal();
+      alert('お問い合わせを承りました。ありがとうございます。追ってご連絡いたします。');
+      e.target.reset();
+    });
+
+    // smooth scroll for portfolio link (placeholder behavior)
+    document.getElementById('portfolioLink').addEventListener('click', (e)=>{ e.preventDefault(); alert('ポートフォリオページは準備中です。'); });
+
+    // accessibility: focus trap basic (keep simple)
+    document.getElementById('learnMore').addEventListener('click', ()=>{
+      window.scrollTo({behavior:'smooth',top:document.querySelector('.skills').offsetTop-20});
+    });
+  </script>
+</body>
+</html>
+
